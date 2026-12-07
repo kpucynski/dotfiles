@@ -8,8 +8,8 @@
 [includeIf "gitdir:~/go/"]
   path = .gitconfig-priv
 
-[coredential]
-    helper = cache
+[init]
+    defaultBranch = main
 
 [diff "ansible-vault"]
     textconv = ansible-vault view
@@ -94,18 +94,45 @@
     quotepath = false
     # restore default pager behavior (needed because we manually set $LESS)
     #pager = "less -FRX"
-    pager = delta --plus-color="#012800" --minus-color="#340001" --theme='Monokai Extended'
+    pager = delta
 
 [interactive]
     diffFilter = delta --color-only
 
+[delta]
+    plus-style = "syntax #012800"
+    minus-style = "syntax #340001"
+    syntax-theme = Monokai Extended
+    # n/N jump between files in diff output
+    navigate = true
+
 [diff]
     # detect renamed files and show only actual differences between them
     renames = copies
+    algorithm = histogram
+    colorMoved = default
 
 [merge]
     # in case of merge conflict also show how common ancestor looked like
-    conflictstyle = diff3
+    # (zdiff3 needs git >= 2.35)
+    conflictstyle = zdiff3
+
+[rerere]
+    # remember conflict resolutions and reuse them
+    enabled = true
+
+[fetch]
+    prune = true
+    pruneTags = true
+
+[branch]
+    sort = -committerdate
+
+[tag]
+    sort = version:refname
+
+[help]
+    autocorrect = prompt
 
 [pager]
     # don't wrap lines in log and blame output (needed since git 2.1)
@@ -115,10 +142,15 @@
 [push]
     # git < 2.0 pushed all matching branches by default (could be dangerous)
     default = simple
+    # first push of a new branch sets upstream, no more `-u origin <branch>`
+    autoSetupRemote = true
 
 [rebase]
     # automatically process "fixup!" commits when rebasing interactively
     autosquash = true
+    autoStash = true
+    # move stacked branches along when rebasing
+    updateRefs = true
 
 [pull]
-	rebase = true
+    rebase = true
