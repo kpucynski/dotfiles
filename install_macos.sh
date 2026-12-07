@@ -33,3 +33,12 @@ for file in "$here"/bin/*; do
   echo "Installing ${name}"
   ln -sfnv ../${file#$HOME/} "${HOME}/bin/${name}"
 done
+
+# Homebrew bash as login shell (run ./install_brew.sh first)
+
+brew_bash="$(brew --prefix 2>/dev/null)/bin/bash"
+
+if [ -x "${brew_bash}" ] && [ "${SHELL}" != "${brew_bash}" ]; then
+  grep -qxF "${brew_bash}" /etc/shells || echo "${brew_bash}" | sudo tee -a /etc/shells
+  chsh -s "${brew_bash}"
+fi
