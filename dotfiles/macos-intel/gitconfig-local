@@ -1,0 +1,8 @@
+# ~/.gitconfig-local on Intel Macs, linked by install_brew_intel.sh
+# git-delta is not installed there, so undo the delta settings from .gitconfig
+
+[core]
+    pager = less -FRX
+
+[interactive]
+    diffFilter = cat

@@ -12,7 +12,10 @@ if [[ "$OSTYPE" == darwin* ]]; then
     echo "Homebrew not found, run ./install_brew.sh first" >&2
     exit 1
   fi
-  brew list --formula macvim >/dev/null 2>&1 || brew install macvim
+  # Intel Macs get the prebuilt macvim-app cask from Brewfile.intel instead
+  brew list --formula macvim >/dev/null 2>&1 \
+    || brew list --cask macvim-app >/dev/null 2>&1 \
+    || brew install macvim
   vim_bin="$(brew --prefix)/bin/vim"
 else
   vim_bin="vim"

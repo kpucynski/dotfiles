@@ -154,3 +154,7 @@
 
 [pull]
     rebase = true
+
+# machine-specific overrides, keep last; ignored when the file is missing
+[include]
+    path = .gitconfig-local

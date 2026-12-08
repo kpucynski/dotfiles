@@ -1,0 +1,32 @@
+# Intel Macs (used by install_brew_intel.sh)
+# Homebrew builds no bottles for Intel (Tier 3), so every formula compiles from
+# source. Only formulae without Rust, Haskell or Python build chains are listed;
+# casks are universal builds. Brewfile has the full Apple Silicon set.
+
+# shell
+brew "bash"
+brew "bash-completion@2"
+brew "coreutils"
+brew "gnu-sed"
+brew "grep"
+
+# cli
+brew "direnv"
+brew "fzf"
+brew "htop"
+brew "jq"
+brew "mtr"
+
+# dev
+brew "gh"
+brew "git"
+brew "go"
+
+# cloud / infra
+brew "helm"
+brew "kubernetes-cli"
+brew "tfswitch"
+
+cask "clipy"
+cask "iterm2"
+cask "macvim-app"
